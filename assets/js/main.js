@@ -50,3 +50,54 @@
     }
   });
 })();
+
+(() => {
+  const slides = document.querySelectorAll('.slide');
+  if (slides.length) {
+    let index = 0;
+    const controls = document.querySelector('.controls');
+    controls.querySelectorAll('button').forEach((button, i) => {
+      button.addEventListener('click', () => {
+        slides[index].hidden = true;
+        index = (index + (i ? 1 : -1) + slides.length) % slides.length;
+        slides[index].hidden = false;
+        controls.querySelector('span').textContent = String(index + 1).padStart(2, '0');
+        controls.style.setProperty('--progress', (index + 1) / slides.length * 100 + '%');
+      });
+    });
+  }
+  const toggleFeed = document.querySelector('.feed-toggle');
+  if (!toggleFeed) return;
+  const feed = document.getElementById('feed');
+  const box = feed.querySelector('.timeline');
+  toggleFeed.hidden = false;
+  function renderFeed() {
+    if (feed.hidden) return;
+    const width = Math.min(500, box.clientWidth);
+    if (!width || Number(box.firstElementChild?.width) === width) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Providelabs Facebook timeline';
+    frame.width = width;
+    frame.height = 570;
+    const url = new URL(box.dataset.url);
+    url.searchParams.set('width', width);
+    frame.src = url.href;
+    box.replaceChildren(frame);
+  }
+  function changeFeed() {
+    feed.hidden = !feed.hidden;
+    toggleFeed.setAttribute('aria-expanded', String(!feed.hidden));
+    toggleFeed.textContent = feed.hidden ? 'Show Facebook feed' : 'Hide Facebook feed';
+    if (feed.hidden) {
+      box.replaceChildren();
+      toggleFeed.focus();
+    } else {
+      renderFeed();
+      feed.querySelector('.feed-close').focus({preventScroll:true});
+      feed.scrollIntoView({block:'start'});
+    }
+  }
+  toggleFeed.addEventListener('click', changeFeed);
+  feed.querySelector('.feed-close').addEventListener('click', changeFeed);
+  if (window.ResizeObserver) new ResizeObserver(renderFeed).observe(box);
+})();

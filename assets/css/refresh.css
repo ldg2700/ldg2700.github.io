@@ -1,0 +1,98 @@
+:root{--ink:#10283d;--paper:white;--white:white;--soft:#f2f6f9;--dark:#0d2539;--muted:#485d6d;--line:#dce4eb;--orange:#b94900;--cyan:#69d3de;--serif:Arial,Helvetica,sans-serif}
+.wrap{max-width:1260px;width:88%}
+.site-header{background:white}
+.nav-row{min-height:82px}
+.brand{width:196px}
+nav{gap:clamp(15px,2.1vw,34px)}
+nav .nav-payment{display:flex;gap:9px;align-items:center;padding-left:24px!important}
+.nav-payment svg{width:19px}
+.button{background:#ce5200;border-color:transparent;border-radius:8px;padding:14px 22px;gap:12px}
+.button-small{padding:11px 19px;gap:9px}
+.button-outline{background:white;border-color:#b5c6d1}
+.button-light{background:white}
+h1,h2,.leader h3,.brochure-strip h3,.project-stack h3{font-weight:700;letter-spacing:-.045em}
+h1 em{font-weight:inherit;font-style:normal;color:#087883}
+.eyebrow{display:flex;align-items:center;gap:13px;letter-spacing:.16em}
+.eyebrow:before{content:'';width:35px;height:3px;background:#ff8428;flex:none}
+.showcase{position:relative;background:#071d30;color:white}
+.slide{background-image:linear-gradient(90deg,#04192efa 0%,#061e34de 28%,#04192e77 53%,transparent 82%),linear-gradient(0deg,#04172b99,transparent 40%),var(--photo);background-size:cover;background-position:center;position:relative}
+.scene0{--photo:url(../images/skyline.webp)}
+.scene1{--photo:url(../images/partner-meeting-2024.jpg);background-position:50% 39%}
+.scene2{--photo:url(../images/cargo-haus-exterior.jpg)}
+.slide .wrap{min-height:clamp(530px,43vw,680px);display:flex;flex-direction:column;justify-content:center;padding:70px 0 84px;animation:enter .35s ease}
+@keyframes enter{from{opacity:.3;transform:translateY(5px)}}
+.slide .eyebrow{color:white;margin-bottom:24px}
+.slide h1{font-size:clamp(54px,5.6vw,87px);line-height:1.04;letter-spacing:-.055em}
+.slide em{color:var(--cyan)}
+.summary{font-size:clamp(17px,1.34vw,20px);max-width:29em;line-height:1.6;margin:24px 0 32px;color:#eff5fa}
+.slide .button-row{gap:15px}
+.slide .button{background:#ce5200;border:1px solid transparent;text-shadow:0 1px 3px #90370066}
+.slide .button:hover{background:#ba4800}
+.slide .ghost{background:#051e354d;border-color:#ffffffa8;padding-inline:27px}
+.ghost:hover,.controls button:hover{background:white;color:var(--ink)}
+.slide small{position:absolute;bottom:18px;font-size:11px}
+.slide .wrap{position:relative}
+.controls{display:flex;position:absolute;inset:auto 0 34px;align-items:center;justify-content:flex-end;gap:12px;color:#d1dce6;font-size:13px;font-weight:bold;pointer-events:none}
+.controls span{color:white}
+.controls i{height:2px;width:94px;background:linear-gradient(to right,#ff872c var(--progress,33.33%),#ffffff62 var(--progress,33.33%))}
+.controls button{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#05182f44;color:white;border:1px solid #ffffff99;pointer-events:auto}
+.controls button:first-of-type{margin-left:12px;transform:rotate(180deg)}
+.controls svg,.button svg{width:20px;height:20px}
+.sectors{display:flex;justify-content:space-between;padding-block:38px}
+.sectors a{display:flex;gap:16px;align-items:center;font-weight:bold;line-height:1.4;font-size:clamp(14px,1.12vw,17px);flex:1;justify-content:center}
+.sectors a+a{border-left:1px solid var(--line)}
+.sectors a:first-child{justify-content:flex-start}
+.sectors a:last-child{justify-content:flex-end}
+.sectors svg{width:36px;height:36px;color:#08818d;stroke-width:1.45}
+.sectors a:hover,.sectors a:hover svg{color:var(--orange)}
+.page-hero{box-shadow:0 0 0 100vmax #f0f6fa;clip-path:inset(0 -100vmax);background:#f0f6fa;margin-bottom:32px}
+.page-hero h1{font-size:clamp(40px,4.6vw,70px)}
+.system-card,.download-cards>a,.tech-panel,.form-panel{border-radius:12px;box-shadow:0 8px 34px #1436560c}
+figure img,.leader img{border-radius:12px}
+.cta{background:#075e6b}
+.cta .eyebrow{color:white}
+.updates{display:grid;grid-template-columns:1fr min(48%,500px);gap:6%;align-items:center;padding:68px 0}
+.updates .small{margin:22px 0;max-width:360px}
+.timeline{background:var(--soft);border-radius:12px;overflow:hidden}
+.timeline iframe{display:block;border:0;max-width:100%}
+@media(max-width:1150px){
+.wrap{width:93%}.brand{width:170px}nav{gap:16px}nav .nav-payment{padding-left:14px!important}
+.sectors a{gap:9px}.sectors svg{width:29px}
+}
+@media(max-width:940px){
+.wrap{width:90%}.nav-row{min-height:72px;gap:8px}
+nav{gap:0;max-height:72vh;overflow:auto}nav .nav-payment{padding-left:0!important}
+.slide{background-position:62% center}
+.sectors a{flex-direction:column;text-align:center;font-size:13px}
+.sectors a:last-child{justify-content:center}
+.summary{max-width:25em}
+}
+@media(max-width:700px){
+.brand{width:min(45vw,175px)}.menu-toggle{padding:4px 11px;gap:9px}
+.slide{background-image:linear-gradient(90deg,#031a30de,#041e3570),linear-gradient(0deg,#00172eaa,transparent),var(--photo);background-position:69% center}
+.slide .wrap{padding:58px 0 118px;min-height:530px}
+.slide h1{font-size:clamp(33px,9.65vw,59px)}
+.slide .eyebrow{font-size:10px;letter-spacing:.11em}
+.summary{margin:20px 0 27px;font-size:16px}
+.slide .button,.slide .ghost{font-size:14px;padding:13px 15px;gap:7px}
+.slide .button-row{gap:9px}
+.controls{justify-content:flex-start;bottom:47px}
+.slide small{font-size:9px;bottom:12px}
+.sectors{display:grid;grid-template-columns:1fr 1fr;padding:16px 0;gap:0 12px}
+.sectors a,.sectors a:last-child{flex-direction:row;text-align:left;justify-content:flex-start;padding:14px 0;font-size:12px;gap:9px}
+.sectors a+a{border:0}.sectors svg{width:26px;flex:none}
+.sectors a:last-child{grid-column:1/-1}.sectors a:last-child br{display:none}
+.updates{display:block;padding:45px 0}.timeline{margin:32px auto 0;max-width:500px}
+.page-hero h1,h2,.contact-grid,.system-card{overflow-wrap:anywhere}
+}
+.feed-toggle,.feed-close{background:none;border:0;border-bottom:1px solid currentColor}
+.feed-toggle[hidden]{display:none}
+.greeting{max-width:500px;margin:auto}
+.greeting img{box-shadow:0 12px 44px #0c314521}
+.gallery,.feed-inner{padding-block:56px}
+.gallery img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.gallery figcaption{font-size:14px}
+.gallery .text-link{margin-top:24px}
+.feed-inner{display:grid;grid-template-columns:1fr min(48%,500px);gap:6%}
+.feed-close{margin-top:22px}
+@media(max-width:700px){.feed-inner{display:block}.greeting{margin-top:30px}.updates .button-row{gap:14px}.gallery,.feed-inner{padding-block:36px}}

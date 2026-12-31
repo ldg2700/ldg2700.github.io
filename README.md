@@ -1,8 +1,9 @@
-# Providelabs corporate website - revised copy, November 2026
+# Providelabs corporate website - revised copy, January 2027
 
 A static website for Providelabs Corporation. The homepage leads with management and consultancy; website design is one service within I.T.. No build tools, package installation, backend or external fonts are required.
 
 ## Files and pages
+- `updates.html`: Local New Year graphic, photo gallery, optional Facebook timeline and direct page link. To change the featured announcement, replace assets/images/new-year-2027.webp and update its alt text in updates.html. The header opens Messenger at https://m.me/providelabs. Test both links after publishing with a non-admin account.
 
 - `index.html`: consultancy-first homepage and five service areas.
 - `services.html`: management and consultancy; fintech and gaming; regulatory coordination; I.T.; construction.
@@ -32,7 +33,7 @@ Providelabs Management Consultancy is introduced through its purpose: serving th
 2. On GitHub.com, open `ldg2700/ldg2700.github.io`. Start from the latest `main` branch, not an old local clone with unpushed commits.
 3. Create a new review branch, for example `providelabs-copy-revision`.
 4. On that branch, select **Add file > Upload files**.
-5. Extract this ZIP. Open `providelabs-website` and upload its CONTENTS into the existing publishing folder. `index.html` must be at that folder's top level; do not add another enclosing folder.
+5. Extract this ZIP. Open the extracted folder and upload its CONTENTS into the existing publishing folder. `index.html` must be at that folder's top level; do not add another enclosing folder.
 6. Preserve `CNAME`, the current Pages settings and any unrelated repository configuration. Include the supplied `.nojekyll` marker. On macOS, Command + Shift + . shows hidden files in Finder.
 7. Commit the upload to the review branch. Open a pull request into `main` and review the changed files. Confirm the brochure, photos, CSS, JavaScript and PDFs are included.
 8. Merge only after review. Check **Actions** for a successful Pages deployment, then test the live site on desktop and mobile.
